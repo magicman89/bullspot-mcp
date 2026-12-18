@@ -1,0 +1,57 @@
+{
+  "name": "@bullspot/mcp-server",
+  "version": "1.5.0",
+  "mcpName": "io.github.magicman89/bullspot",
+  "description": "BullSpot MCP Server — connect OpenClaw, Hermes, Claude, and other AI clients to your trading agent",
+  "homepage": "https://bullspot.app",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "ai-trading-agent",
+    "hyperliquid",
+    "crypto",
+    "bitcoin",
+    "trading-bot",
+    "claude",
+    "openclaw",
+    "hermes"
+  ],
+  "type": "module",
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "bin": {
+    "bullspot-mcp": "dist/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/magicman89/bullspot-mcp.git"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepack": "npm run build",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.17",
+    "tsx": "^4.7.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "bugs": {
+    "url": "https://github.com/magicman89/bullspot-mcp/issues"
+  }
+}

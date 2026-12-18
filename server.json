@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.magicman89/bullspot",
+  "title": "BullSpot",
+  "description": "Connect AI clients to your BullSpot autonomous crypto trading agent on Hyperliquid.",
+  "websiteUrl": "https://bullspot.app",
+  "version": "1.5.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@bullspot/mcp-server",
+      "version": "1.5.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "BULLSPOT_API_KEY",
+          "description": "BullSpot AI client token (Settings > AI clients)",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "BULLSPOT_USER_ID",
+          "description": "Your BullSpot user ID",
+          "isRequired": true,
+          "format": "string"
+        },
+        {
+          "name": "BULLSPOT_MCP_READ_ONLY",
+          "description": "Set to true to block every command tool",
+          "isRequired": false,
+          "format": "string",
+          "default": "true"
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/magicman89/bullspot-mcp",
+    "source": "github"
+  }
+}
