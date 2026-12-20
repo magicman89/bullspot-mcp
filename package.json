@@ -4,6 +4,7 @@
   "mcpName": "io.github.magicman89/bullspot",
   "description": "BullSpot MCP Server — connect OpenClaw, Hermes, Claude, and other AI clients to your trading agent",
   "homepage": "https://bullspot.app",
+  "license": "MIT",
   "keywords": [
     "mcp",
     "model-context-protocol",
