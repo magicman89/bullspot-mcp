@@ -2,7 +2,9 @@
 
 mcp-name: io.github.magicman89/bullspot
 
-The official MCP server for [BullSpot](https://bullspot.app), the autonomous AI trading agent for Hyperliquid perps. A BullSpot account is required: [sign up free](https://bullspot.app/signup) (paper mode) and create an AI client token in Settings.
+The official MCP server for [BullSpot](https://bullspot.app), the autonomous AI trading agent for Hyperliquid perps. A BullSpot account is required: [sign up free](https://bullspot.app/signup) (paper mode); AI client access is part of BullSpot Pro. Create a token under Agent > Integrations > AI Client Access, where the app also shows a ready-to-paste config for your client.
+
+**Docs and install guide:** [bullspot.app/crypto-trading-mcp-server](https://bullspot.app/crypto-trading-mcp-server). Using it with Claude or ChatGPT: [setup guide](https://bullspot.app/crypto-trading-with-claude-and-chatgpt). ChatGPT works through the ChatGPT desktop app and Codex (`~/.codex/config.toml`); ChatGPT on the web only reaches remote MCP servers, and this server runs locally over stdio.
 
 Connect BullSpot to MCP-compatible AI clients such as OpenClaw, Hermes, Claude Desktop,
 Claude Code, Cursor, Windsurf, and custom agents.
@@ -212,4 +214,4 @@ agent run.
   `confirmation_code` when `BULLSPOT_MCP_COMMAND_CONFIRMATION` is set.
 - Startup warning says production default: set `BULLSPOT_API_URL` explicitly.
 
-See the full repo guide at `docs/mcp-setup.md` for the complete tool table and safe prompts.
+See the [docs page](https://bullspot.app/crypto-trading-mcp-server) for the tool overview, safety model and example prompts.
