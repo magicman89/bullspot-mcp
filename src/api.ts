@@ -73,7 +73,8 @@ function buildSignal(opts: ApiOptions): AbortSignal {
 }
 
 function mapFetchError(err: unknown, url: string, timeoutMs: number): never {
-  if (err instanceof Error && err.name === "AbortError") {
+  // AbortSignal.timeout() rejects with TimeoutError; a plain abort rejects with AbortError.
+  if (err instanceof Error && (err.name === "TimeoutError" || err.name === "AbortError")) {
     throw new McpApiError("timeout", `Request to ${url} aborted after ${timeoutMs}ms`);
   }
   throw new McpApiError(

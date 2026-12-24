@@ -4,27 +4,20 @@ import { McpApiError } from "../src/errors.js";
 
 const HEADERS = { "x-user-id": "u", "x-api-key": "k", "Content-Type": "application/json" };
 
-// Helper: a fetch stub that never resolves on its own but rejects with an
-// AbortError when the provided signal is aborted — mirrors the real WHATWG
-// fetch contract (real fetch rejects when its signal aborts).
+// Helper: a fetch stub that never resolves on its own but rejects with the signal's own
+// reason when it is aborted, as real fetch does (AbortSignal.timeout gives a TimeoutError).
 function signalAwareNeverResolvingFetch() {
   return vi.fn((_url: string, init?: { signal?: AbortSignal }) => {
     return new Promise((_resolve, reject) => {
       const sig = init?.signal;
       if (sig) {
         if (sig.aborted) {
-          const err = new Error("The operation was aborted");
-          err.name = "AbortError";
-          reject(err);
+          reject(sig.reason);
           return;
         }
         sig.addEventListener(
           "abort",
-          () => {
-            const err = new Error("The operation was aborted");
-            err.name = "AbortError";
-            reject(err);
-          },
+          () => reject(sig.reason),
           { once: true }
         );
       }

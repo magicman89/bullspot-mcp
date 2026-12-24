@@ -4,12 +4,12 @@
   "title": "BullSpot",
   "description": "Connect AI clients to your BullSpot autonomous crypto trading agent on Hyperliquid.",
   "websiteUrl": "https://bullspot.app",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@bullspot/mcp-server",
-      "version": "1.5.0",
+      "version": "1.5.1",
       "transport": {
         "type": "stdio"
       },

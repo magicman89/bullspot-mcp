@@ -22,7 +22,7 @@ const API_KEY = process.env.BULLSPOT_API_KEY || "";
 // a UUID are non-identifying; the full USER_ID never touches stderr or the
 // tool's response. API_KEY is never exposed at all.
 const USER_ID_PREFIX = USER_ID ? USER_ID.slice(0, 8) + "..." : null;
-const PACKAGE_VERSION = "1.5.0"; // 2026-07-09: advisory lane (recommend_setup / report_issue writes + scoreboard / decision-funnel reads)
+const PACKAGE_VERSION = "1.5.1";
 const SDK_VERSION = "1.29.0"; // current installed @modelcontextprotocol/sdk
 
 // ---------------------------------------------------------------------------
@@ -177,7 +177,7 @@ const commandConfirmationSchema = z
 const server = new McpServer(
   {
     name: "bullspot",
-    version: "1.5.0",
+    version: "1.5.1",
   },
   {
     capabilities: { logging: {} },
@@ -367,16 +367,27 @@ server.registerTool(
   }
 );
 
+/** Reads that can cover one trading account or all of them. */
+const ACCOUNT_INPUT = z.object({
+  config_id: z
+    .string()
+    .optional()
+    .describe(
+      "Limit the answer to one trading account. Leave out for every account; the reply lists them with their ids and venues."
+    ),
+});
+
 server.registerTool(
   "bullspot_get_positions",
   {
     description:
       "Get all open trade positions with entry price, direction, targets, stop loss, confidence, and live P&L.",
+    inputSchema: ACCOUNT_INPUT,
     annotations: { readOnlyHint: true },
   },
-  async (extra: ToolHandlerExtra) => {
+  async ({ config_id }, extra: ToolHandlerExtra) => {
     try {
-      const data = await apiGet("positions", undefined, extra.signal);
+      const data = await apiGet("positions", config_id ? { config_id } : undefined, extra.signal);
       return textResult(data);
     } catch (err) {
       return errorResult(err);
@@ -432,11 +443,12 @@ server.registerTool(
   {
     description:
       "Get trading performance stats: win rate, total trades, wins, losses, total P&L, and recent trade history.",
+    inputSchema: ACCOUNT_INPUT,
     annotations: { readOnlyHint: true },
   },
-  async (extra: ToolHandlerExtra) => {
+  async ({ config_id }, extra: ToolHandlerExtra) => {
     try {
-      const data = await apiGet("performance", undefined, extra.signal);
+      const data = await apiGet("performance", config_id ? { config_id } : undefined, extra.signal);
       return textResult(data);
     } catch (err) {
       return errorResult(err);
@@ -505,11 +517,12 @@ server.registerTool(
       "Read the agent's last-24h decision funnel: ENTER/SKIP/HOLD counts and top skip reasons " +
       "with max confidence. The single most useful read for a proactive advisor — shows WHERE " +
       "the agent is stuck.",
+    inputSchema: ACCOUNT_INPUT,
     annotations: { readOnlyHint: true },
   },
-  async (extra: ToolHandlerExtra) => {
+  async ({ config_id }, extra: ToolHandlerExtra) => {
     try {
-      const data = await apiGet("decision-funnel", undefined, extra.signal);
+      const data = await apiGet("decision-funnel", config_id ? { config_id } : undefined, extra.signal);
       return textResult(data);
     } catch (err) {
       return errorResult(err);
@@ -848,8 +861,8 @@ server.registerTool(
     description:
       "ADVISORY: submit a trade-setup recommendation to BullSpot's shadow lane. It is recorded " +
       "and forward-scored (win/loss vs your stated target/stop) but NEVER trades directly and " +
-      "never bypasses the agent's gates. Build a track record: profiles with >=30 resolved " +
-      "recommendations and >=55% win rate become eligible for candidate ingestion. Requires " +
+      "never bypasses the agent's gates. Each profile builds a measured win rate; no " +
+      "recommendation is passed to the trading agent today, whatever that rate is. Requires " +
       "write:advisory scope.",
     inputSchema: z.object({
       asset: z.string().describe("Symbol, e.g. BTC"),

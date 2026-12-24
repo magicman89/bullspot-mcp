@@ -80,7 +80,7 @@ export const SERVER_INFO = {
   command_timeout_ms: 15_000,
   read_only_mode: false,
   command_confirmation_required: true,
-  package_version: "1.5.0",
+  package_version: "1.5.1",
   sdk_version: "1.29.0",
 };
 

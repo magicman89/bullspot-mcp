@@ -1,6 +1,6 @@
 {
   "name": "@bullspot/mcp-server",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "mcpName": "io.github.magicman89/bullspot",
   "description": "BullSpot MCP Server — connect OpenClaw, Hermes, Claude, and other AI clients to your trading agent",
   "homepage": "https://bullspot.app",
@@ -40,8 +40,8 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.12.1",
-    "zod": "^3.24.1"
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.19.17",
